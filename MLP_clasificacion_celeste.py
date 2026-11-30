@@ -23,7 +23,6 @@ df_subset["u_g"] = df_subset["u"] - df_subset["g"] # Añadimos nuevas variables 
 df_subset["g_r"] = df_subset["g"] - df_subset["r"]
 df_subset["r_i"] = df_subset["r"] - df_subset["i"]
 df_subset["g_z"] = df_subset["g"] - df_subset["z"]
-df_subset["u_z"] = df_subset["u"] - df_subset["z"]
 
 # Visualización de correlaciones entre bandas fotométricas
 photometric_bands = ["u", "g", "r", "i", "z"]
@@ -38,7 +37,7 @@ plt.title("Correlaciones - Bandas Fotométricas")
 plt.tight_layout()
 plt.show()
 
-selected_features = ["u", "g", "r", "i", "z", "redshift", "u_g", "g_r", "r_i", "g_z", "u_z"] # Actualizamos features
+selected_features = ["u", "g", "r", "i", "z", "redshift", "u_g", "g_r", "r_i", "g_z"] # Actualizamos features
 
 # Primero comprobamos si realmente existen valores nulos en nuestro subset.
 print("\nContamos los valores nulos = ")
@@ -78,7 +77,7 @@ def one_hot(y_labels, num_classes): # Devuelve una matriz identidad tamaño num_
 np.random.seed(42) # Para la reproducibilidad
 n_samples, n_features = X_train.shape # Devuelve una tupla con las dimensiones de la matriz
 n_classes = 3  # Galaxia, estrella, cuásar
-hidden_dim = 4 # Número de neuronas para la capa oculta
+hidden_dim = 8 # Número de neuronas para la capa oculta
 
 # Inicialización de pesos (W) y sesgos o umbrales (b) para la Capa Oculta y la Capa de Salida
 W1 = np.random.randn(n_features, hidden_dim) * np.sqrt(2.0 / n_features)
