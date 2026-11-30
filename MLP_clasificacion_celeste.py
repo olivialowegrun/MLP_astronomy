@@ -3,6 +3,9 @@ import pandas as pd
 from sklearn.model_selection import train_test_split
 import matplotlib.pyplot as plt
 from sklearn.metrics import ConfusionMatrixDisplay, confusion_matrix
+import time
+
+start_time = time.perf_counter()
 
 # CARGA Y LIMPIEZA DEL DATASET
 # Cargamos del dataset
@@ -20,6 +23,19 @@ df_subset["u_g"] = df_subset["u"] - df_subset["g"] # Añadimos nuevas variables 
 df_subset["g_r"] = df_subset["g"] - df_subset["r"]
 df_subset["r_i"] = df_subset["r"] - df_subset["i"]
 df_subset["i_z"] = df_subset["i"] - df_subset["z"]
+
+# Visualización de correlaciones entre bandas fotométricas
+photometric_bands = ["u", "g", "r", "i", "z"]
+corr = df_subset[photometric_bands].corr()
+
+plt.figure(figsize=(7, 5))
+plt.imshow(corr, cmap="coolwarm", vmin=-1, vmax=1)
+plt.colorbar(label="Correlación")
+plt.xticks(range(len(photometric_bands)), photometric_bands, rotation=45, ha="right")
+plt.yticks(range(len(photometric_bands)), photometric_bands)
+plt.title("Correlaciones - Bandas Fotométricas")
+plt.tight_layout()
+plt.show()
 
 selected_features = ["u", "g", "r", "i", "z", "redshift", "u_g", "g_r", "r_i", "i_z"] # Actualizamos features
 
@@ -43,7 +59,6 @@ X_scaled = (X - media) / (desviacion + 1e-8) # Le sumamos un valor muy pequeño 
 # Revolvemos aleatoriamente los datos.
 X_train, X_test, y_train, y_test = train_test_split(X_scaled, y.values, test_size=0.2, random_state=42, stratify=y)
 # 'stratify=y' garantiza que las proporciones de las 3 clases sean idénticas en train y test.
-
 
 # FUNCIONES
 def relu(z):
@@ -72,7 +87,7 @@ W2 = np.random.randn(hidden_dim, n_classes) * np.sqrt(2.0 / hidden_dim)
 b2 = np.zeros((1, n_classes))
 
 learning_rate = 0.1 # Tasa de aprendizaje
-epocas = 500
+epocas = 1000
 Y_train_oh = one_hot(y_train, n_classes)
 
 print("\nEntrenando la red neuronal con descenso de gradiente aplicando Softmax y capa oculta (MLP)")
@@ -80,13 +95,13 @@ print("\nEntrenando la red neuronal con descenso de gradiente aplicando Softmax 
 for epoca in range(epocas):
     # Forward propagation
     Z1 = np.dot(X_train, W1) + b1 # Z1 = XW1 + b1
-    A1 = relu(Z1) # Aplicamos la activación no lineal ReLU
+    A1 = relu(Z1) # Aplicamos la activación no lineal ReLU (h)
     
-    scores = np.dot(A1, W2) + b2  # Z2 = A1W2 + b2
-    probs = softmax(scores) # Le aplicamos la función de activación Softmax
+    Z2 = np.dot(A1, W2) + b2  # Z2 = A1W2 + b2
+    probs = softmax(Z2) # Le aplicamos la función de activación Softmax
 
     # Backpropagation
-    error = probs - Y_train_oh
+    error = probs - Y_train_oh # delta(2)
     
     # Gradientes de la capa de salida
     dW2 = (1 / n_samples) * np.dot(A1.T, error) # La transpuesta para poder realizar el producto 
@@ -135,5 +150,10 @@ disp.plot(cmap=plt.cm.Blues, ax=plt.gca())
 plt.title("Matriz de Confusión - MLP con Softmax")
 plt.xlabel("Clase Predicha")
 plt.ylabel("Clase Real")
-plt.grid(False)  # Evita que salgan líneas de rejilla sobre el mapa de calor
+plt.grid(False) # Evita que salgan líneas de rejilla sobre el mapa de calor
 plt.show()
+
+end_time = time.perf_counter()
+
+total_time = end_time - start_time
+print(f"Total time = {total_time}")
