@@ -22,7 +22,7 @@ df_subset["class"] = df["class"] # y la clasificación.
 df_subset["u_g"] = df_subset["u"] - df_subset["g"] # Añadimos nuevas variables de colores
 df_subset["g_r"] = df_subset["g"] - df_subset["r"]
 df_subset["r_i"] = df_subset["r"] - df_subset["i"]
-df_subset["u_z"] = df_subset["u"] - df_subset["z"]
+df_subset["g_z"] = df_subset["g"] - df_subset["z"]
 
 # Visualización de correlaciones entre bandas fotométricas
 photometric_bands = ["u", "g", "r", "i", "z"]
@@ -37,7 +37,7 @@ plt.title("Correlaciones - Bandas Fotométricas")
 plt.tight_layout()
 plt.show()
 
-selected_features = ["u", "g", "r", "i", "z", "redshift", "u_g", "g_r", "r_i", "u_z"] # Actualizamos features
+selected_features = ["u", "g", "r", "i", "z", "redshift", "u_g", "g_r", "r_i", "g_z"] # Actualizamos features
 
 # Primero comprobamos si realmente existen valores nulos en nuestro subset.
 print("\nContamos los valores nulos = ")
