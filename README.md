@@ -1,3 +1,3 @@
 # MLP_astronomy
 
-Sustituir u_z por g_z lleva a un aumento de la precisión del 94.27% al 94.58%.
+Incluir tanto u_z como g_z genera un descenso en la precisión considerable. Esto se debe a la redundancia linal, puesto que ambas tienen una correlación muy alta.
